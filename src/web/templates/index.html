@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid">
+  <article class="card">
+    <h2>1. Pull Shorts</h2>
+    <form method="post" action="{{ url_for('ingest') }}">
+      <label>Keyword</label>
+      <input name="keyword" value="{{ request.args.get('keyword', 'AI coding') }}" required>
+
+      <label>Limit</label>
+      <input type="number" name="limit" min="1" max="50" value="50" required>
+
+      <button type="submit">Run Ingestion</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>2. Generate Blueprint</h2>
+    <form method="post" action="{{ url_for('blueprint') }}">
+      <label>Keyword</label>
+      <input name="keyword" value="{{ request.args.get('keyword', 'AI coding') }}" required>
+
+      <label>Top K Outliers</label>
+      <input type="number" name="top_k" min="1" max="20" value="5" required>
+
+      <label>Min Outlier Score</label>
+      <input type="number" name="min_outlier_score" value="5" step="0.1" required>
+
+      <label>Max Subscriber Count</label>
+      <input type="number" name="max_subscriber_count" value="50000" required>
+
+      <label>Blueprint Output File</label>
+      <input name="output" value="data/blueprint.md" required>
+
+      <button type="submit">Generate Blueprint</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>3. Generate Scripts</h2>
+    <form method="post" action="{{ url_for('scripts') }}">
+      <label>Blueprint File</label>
+      <input name="blueprint" value="data/blueprint.md" required>
+
+      <label>Scripts Output File</label>
+      <input name="output" value="data/reel_scripts.md" required>
+
+      <button type="submit">Generate Reel Scripts</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <h2>File Viewer</h2>
+    <form method="get" action="{{ url_for('view_file') }}">
+      <label>Path to file</label>
+      <input name="path" value="data/blueprint.md" required>
+      <button type="submit">View File</button>
+    </form>
+    <a class="inline-link" href="{{ url_for('outliers', keyword=request.args.get('keyword', 'AI coding')) }}">Open Outlier Table</a>
+  </article>
+</section>
+{% endblock %}

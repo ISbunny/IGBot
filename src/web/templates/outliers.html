@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Outlier Filter Results</h2>
+  <form method="get" action="{{ url_for('outliers') }}" class="inline-form">
+    <input name="keyword" placeholder="keyword" value="{{ keyword }}" required>
+    <input type="number" name="min_outlier_score" value="{{ min_outlier_score }}" step="0.1" required>
+    <input type="number" name="max_subscriber_count" value="{{ max_subscriber_count }}" required>
+    <input type="number" name="limit" value="{{ limit }}" min="1" max="100" required>
+    <button type="submit">Apply</button>
+  </form>
+</section>
+
+<section class="card">
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Video ID</th>
+          <th>Title</th>
+          <th>Views</th>
+          <th>Subscriber Count</th>
+          <th>Outlier Score</th>
+          <th>Subtitle File</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td>{{ row.video_id }}</td>
+          <td>{{ row.title }}</td>
+          <td>{{ row.views }}</td>
+          <td>{{ row.subscriber_count }}</td>
+          <td>{{ "%.2f"|format(row.outlier_score) }}</td>
+          <td>{{ row.subtitle_path }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No outliers found. Try adjusting filters or ingesting data first.</p>
+  {% endif %}
+</section>
+{% endblock %}
